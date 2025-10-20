@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Intimation Maker</title>
+  <link rel="stylesheet" href="intimation.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Intimation Maker</h1>
+      <p>Fill → Preview → Print (Legal size)</p>
+    </header>
+
+    <!-- Input Form Section -->
+    <div class="card form-section">
+      <form id="intimationForm" onsubmit="return false;">
+        <label for="name">Name</label>
+<input id="name" list="namelist" type="text" placeholder="Enter name" required>
+<datalist id="namelist"></datalist>
+
+<!-- Embedded JSON inside HTML -->
+<script type="application/json" id="namesData">
+{
+  "names": [
+    "Bilal Ahmed",
+    "Mustafa Ali Bamboat",
+    "Sana Nasir",
+    "Ashfaque"
+  ],
+  "designations": [
+    "IT Archiver",
+    "Junior Computer Operator",
+    "Data Processing Officer",
+    "Programmer",
+    "I/C Director I.T. (Software)",
+    "I/C Director General (I.T.)"
+  ]
+}
+</script>
+
+<script>
+// Load the JSON data directly from the HTML
+(function() {
+  const jsonData = document.getElementById("namesData").textContent;
+  const data = JSON.parse(jsonData);
+
+  const nameList = document.getElementById("namelist");
+  nameList.innerHTML = ''; // Clear existing options
+
+  data.names.forEach(name => {
+    const option = document.createElement('option');
+    option.value = name;
+    nameList.appendChild(option);
+  });
+})();
+</script>
+
+        <label>Designation</label>
+        <input id="designation" type="text" list="designList" placeholder="Type or choose">
+        <datalist id="designList">
+          <option>IT Archiver</option>
+          <option>Junior Computer Operator </option>
+          <option>Data Processing Officer.</option>
+          <option>Programmer</option>
+        </datalist>
+
+        <label>Reason</label>
+        <textarea id="reason" placeholder="Reason for absence" required></textarea>
+
+        <div class="row">
+          <div class="col">
+            <label>Date </label>
+            <input id="dateFrom" type="date">
+          </div>
+           
+        </div>
+
+        <label for="undersigned">Undersigned Designation</label>
+<input id="undersigned" list="designList" type="text" placeholder="e.g. I/C Director I.T.">
+<datalist id="designList"></datalist>
+
+
+        <label>Higher Authority</label>
+        <select id="higher" onchange="toggleOther(this.value)">
+          <option value="AR. Admin">AR. Admin</option>
+          <option value="AR. Gazette">AR. Gazette</option>
+          <option value="other">Other</option>
+        </select>
+        <input id="higherOther" type="text" placeholder="Type if other" style="display:none;margin-top:6px">
+
+        <div class="actions">
+          <button type="button" onclick="generatePreview()">Preview</button>
+          <button type="button" onclick="printPaper()">Print</button>
+          <button type="reset">Clear</button>
+          <button type="button" onclick="downloadPDF()">Download as PDF</button>
+
+        </div>
+      </form>
+    </div>
+
+    <!-- Preview Section -->
+    <div class="card preview-section">
+      <h2 class="preview-title">Preview</h2>
+      <div class="paper" id="paper">
+        <h2 class="subject">INTIMATION</h2>
+        <p id="bodyText">
+  It is respectfully submitted that <strong>$Name$</strong>, $Designation$ of this Court,has intimated to the undersigned by telephonic message that he will not be able to attend the office today i.e. on <strong>$to date$</strong> due to <strong>$reason$</strong>.<br><br><br>
+  
+  <span class="undersigned">$undersigned_designation$</span><br><br><br>
+  I/C Director I.T. (Software)<br><br><br>
+  I/C Director General (I.T.)<br><br><br>
+  $Higher authority$
+</p>
+
+      </div>
+    </div>
+
+
+
+  </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="intimation.js"></script>
+</body>
+</html>

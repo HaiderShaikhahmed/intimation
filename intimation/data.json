@@ -1,0 +1,15 @@
+{
+  "staff": [
+    { "name": "Bilal Ahmed", "designation": "IT Archiver" },
+    { "name": "Suhaib", "designation": "JCO" },
+    { "name": "Mustafa Ali Bamboat", "designation": "Programmer" },
+    { "name": "Sarmad Mahar ", "designation": "Programmer" },
+    { "name": "Sana Zaidi", "designation": "Data processing Officer " }
+  ],
+  "undersigned_designations": [
+    "Data processing Officer",
+    "Programmer.",
+    "It Archiver",
+    "JCO"
+  ]
+}
